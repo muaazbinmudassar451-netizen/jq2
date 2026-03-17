@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopping List</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">🛒 Shopping List</h2>
+
+<!-- Input + Button -->
+<div class="input-group mb-3">
+<input type="text" id="itemInput" class="form-control" placeholder="Enter item (e.g., Apples)">
+<button id="addBtn" class="btn btn-primary">Add to Bag</button>
+</div>
+
+<!-- List -->
+<ul id="shoppingList" class="list-group"></ul>
+
+</div>
+
+<script>
+
+// Add Item
+$("#addBtn").click(function(){
+
+let item = $("#itemInput").val();
+
+// prevent empty input
+if(item.trim() === "") return;
+
+// Create LI using jQuery
+let li = $("<li></li>")
+.addClass("list-group-item d-flex justify-content-between align-items-center");
+
+// Add text
+li.text(item);
+
+// Create Delete Button
+let deleteBtn = $("<button>Delete</button>")
+.addClass("btn btn-danger btn-sm");
+
+// Append button inside li
+li.append(deleteBtn);
+
+// Append li to ul
+$("#shoppingList").append(li);
+
+// Clear input
+$("#itemInput").val("");
+
+});
+
+
+// Delete Item (Event Delegation)
+$("#shoppingList").on("click", "button", function(){
+
+$(this).parent().remove();
+
+});
+
+</script>
+
+</body>
+</html>
+This code creates a simple shopping list application using HTML, Bootstrap 5 for styling, and jQuery for interactivity. Users can enter items into an input field and click the "Add to Bag" button to add them to the list. Each item in the list has a "Delete" button that allows users to remove items from the list. The application prevents adding empty items and uses event delegation to handle the delete functionality efficiently.
